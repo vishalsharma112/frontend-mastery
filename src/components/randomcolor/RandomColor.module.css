@@ -1,0 +1,61 @@
+.wrapper {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: background-color 0.3s ease;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  padding: 30px;
+  border-radius: 16px;
+
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* BUTTONS */
+.buttonGroup {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.buttonGroup button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+  font-weight: 600;
+
+  background: rgba(0,0,0,0.6);
+  color: white;
+
+  transition: 0.2s;
+}
+
+.buttonGroup button:hover {
+  transform: scale(1.05);
+  background: rgba(0,0,0,0.8);
+}
+
+/* TEXT */
+.info h2 {
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.info h1 {
+  font-size: 40px;
+  font-weight: bold;
+}

@@ -1,0 +1,19 @@
+.active{
+    height: 75px;
+    width: 75px;
+    /* background-color: black;
+     */
+     color: yellow;
+}
+.inactive{
+    height: 75px;
+    width: 75px;
+   color: black;
+}
+.wrapper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+}

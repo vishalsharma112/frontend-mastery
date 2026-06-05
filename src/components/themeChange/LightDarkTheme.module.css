@@ -1,0 +1,44 @@
+:root{
+    --background : #ffffff;
+    --text-primary: #000;
+    --button-bg :#000;
+    --button-text :#ffffff;
+}
+
+[data-theme ='dark']{
+     --background : #000;
+    --text-primary: #ffff;
+    --button-bg : #ffff;
+    --button-text :#000;
+} 
+
+
+.wrapper{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    font-size: 20px;
+    transition: all 0.5s;
+    background-color: var(--background);
+}
+.wrapper p{
+    color: var(--text-primary);
+    font-size: 40px;
+}
+.wrapper button{
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    cursor: pointer;
+    border: 1px solid var(--button-bg);
+    border-radius: 8px;
+    margin: 15px 0px;
+    padding: 12px;
+    font-weight: 800;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    
+}

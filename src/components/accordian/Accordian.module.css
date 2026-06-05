@@ -1,0 +1,70 @@
+.wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 40px 10px;
+  min-height: 100vh;
+  width: 100%;
+  background: #f4f6f8;
+}
+
+.accordian {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* BUTTON */
+.accordian_btn {
+  background: #222;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.accordian_btn:hover {
+  transform: scale(1.05);
+  background: #000;
+}
+
+/* ITEM BOX */
+.items {
+  margin: 10px 0;
+  width: 380px;
+
+  border-radius: 12px;
+  padding: 15px 20px;
+
+  background: white;
+  border: 1px solid #e5e5e5;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.items:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* TITLE */
+.titel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-weight: 600;
+}
+
+/* ANSWER */
+.items div:last-child {
+  margin-top: 10px;
+  color: #555;
+  line-height: 1.5;
+}
