@@ -28,6 +28,7 @@ const App = () => {
         <Tab_bar/>
         <PopUp_Model/>  
         <Github/>
+        <RecursiveMenu/>
          <QrCode/>
         <SearchBar/>
         <MoreItems/>
