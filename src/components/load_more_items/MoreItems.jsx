@@ -1,18 +1,20 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./MoreItems.module.css";
 
-const MoreItems = ({ limit = 10 }) => {
-  const [isDisabled, setIsDisabled] = useState(false);
-  const [loading, setLoading] = useState(false);
+const LIMIT = 8;
+const MAX_PRODUCTS = 100;
+
+const MoreItems = () => {
   const [data, setData] = useState([]);
+  const [skip, setSkip] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(false);
 
-  const skip = useRef(0);
-
-  const fetchData = async () => {
+  const fetchData = async (currentSkip) => {
     try {
       setLoading(true);
 
-      const url = `https://dummyjson.com/products?limit=${limit}&skip=${skip.current}&select=title,price,thumbnail,brand`;
+      const url = `https://dummyjson.com/products?limit=${LIMIT}&skip=${currentSkip}&select=title,price,thumbnail,brand`;
 
       const response = await fetch(url);
       const result = await response.json();
@@ -26,17 +28,18 @@ const MoreItems = ({ limit = 10 }) => {
   };
 
   useEffect(() => {
-    fetchData();
+    fetchData(0);
   }, []);
 
   const loadHandler = () => {
-    skip.current += limit;
+    const nextSkip = skip + LIMIT;
 
-    if (skip.current + limit >= 100) {
+    setSkip(nextSkip);
+    fetchData(nextSkip);
+
+    if (nextSkip >= MAX_PRODUCTS - LIMIT) {
       setIsDisabled(true);
     }
-
-    fetchData();
   };
 
   return (
@@ -50,23 +53,20 @@ const MoreItems = ({ limit = 10 }) => {
               className={styles.item_image}
             />
 
-            <h2 className={styles.item_brand}>
-              {product.brand}
-            </h2>
+            <h2 className={styles.item_brand}>{product.brand}</h2>
 
-            <h3 className={styles.item_title}>
-              {product.title}
-            </h3>
+            <h3 className={styles.item_title}>{product.title}</h3>
 
-            <h5 className={styles.item_price}>
-              ${product.price}
-            </h5>
+            <h5 className={styles.item_price}>${product.price}</h5>
           </div>
         ))}
       </div>
 
       {loading && (
-        <div className={styles.spinner}></div>
+        <div className={styles.loaderWrapper}>
+          <div className={styles.spinner}></div>
+          <p className={styles.loadingText}>Loading products...</p>
+        </div>
       )}
 
       <button
@@ -79,7 +79,7 @@ const MoreItems = ({ limit = 10 }) => {
 
       {isDisabled && (
         <h4 className={styles.limit_msg}>
-          You Have Reached 100 Products
+          You Have Reached the 100 Products Limit
         </h4>
       )}
     </div>
@@ -87,4 +87,3 @@ const MoreItems = ({ limit = 10 }) => {
 };
 
 export default MoreItems;
-

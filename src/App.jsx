@@ -17,23 +17,22 @@ import SearchBar from './components/searchauto_completewith_api/SearchBar'
 const App = () => {
   return (
     <>
-    <div className='App'>
-      <LightDarkTheme/>
-    <Star   noOfStars={10}/> 
-     <ImageSlider /> 
-       <Slider/>
-      <Accordian/>
-     <RandomColor/>
-        <Scroll_Indiactor/>
-        <Tab_bar/>
-        <PopUp_Model/>  
-        <Github/>
-        <RecursiveMenu/>
-         <QrCode/>
-        <SearchBar/>
-        <MoreItems/>
-
-    </div>
+      <div className='App'>
+        <LightDarkTheme />
+        <Slider />
+        <Star noOfStars={10} />
+        <ImageSlider />
+        <Accordian />
+        <RandomColor />
+        <Scroll_Indiactor />
+        <Tab_bar />
+        <PopUp_Model />
+        <Github />
+        <RecursiveMenu />
+        <QrCode />
+        <SearchBar />
+        <MoreItems />
+      </div>
     </>
   )
 }

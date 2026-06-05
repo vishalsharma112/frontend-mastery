@@ -6,18 +6,23 @@ const SearchBar = () => {
   const [loading, setLoading] = useState(false);
   const [inputVal, setInputValue] = useState("");
   const [data, setData] = useState([]);
-  const [filterdata, setFilterData] = useState([]);
+  const [filterData, setFilterData] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
+  // Fetch users
   const fetchData = async () => {
     try {
       setLoading(true);
 
-      const response = await fetch("https://dummyjson.com/users");
-      const result = await response.json();
 
-      const names = result.users.map((item) =>
-        item.firstName.toLowerCase()
+      const response = await fetch("https://dummyjson.com/users");
+
+      const result = await response.json();
+  console.log(result)
+
+      // only strings stored
+      const names = result.users.map(
+        (item) => item.firstName.toLowerCase()
       );
 
       setData(names);
@@ -27,32 +32,38 @@ const SearchBar = () => {
       setLoading(false);
     }
   };
-
+ 
   useEffect(() => {
     fetchData();
   }, []);
 
-  const userSelect = (event) => {
-    setInputValue(event.target.innerText);
-    setFilterData([]);
-    setShowSuggestions(false);
-  };
-
+  // typing handler
   const changeHandler = (value) => {
-    const query = value.toLowerCase();
-    setInputValue(query);
+    setInputValue(value);
 
-    if (query.length >= 1) {
-      const filtered = data.filter((user) =>
-        user.includes(query)
-      );
+    const query = value.toLowerCase().trim();
 
-      setFilterData(filtered);
-      setShowSuggestions(true);
-    } else {
+    if (!query) {
       setFilterData([]);
       setShowSuggestions(false);
+      return;
     }
+
+    const filtered = data.filter((user) =>
+      user.includes(query)
+    );
+
+    setFilterData(filtered);
+    setShowSuggestions(true);
+  };
+
+  // select suggestion
+  const userSelect = (value) => {
+    console.log(value);
+    
+    setInputValue(value);
+    setFilterData([]);
+    setShowSuggestions(false);
   };
 
   return (
@@ -63,27 +74,25 @@ const SearchBar = () => {
         className={styles.input}
         value={inputVal}
         type="text"
-        placeholder="Enter Keyword To Search...."
+        placeholder="Search users..."
         onChange={(e) => changeHandler(e.target.value)}
       />
 
-      {loading && (
-        <p className={styles.loading}>Loading...</p>
-      )}
+      {loading && <p className={styles.loading}>Loading...</p>}
 
       {!loading &&
         showSuggestions &&
-        filterdata.length > 0 && (
+        filterData.length > 0 && (
           <Search_Items
-            filterdata={filterdata}
+            filterdata={filterData}
             userSelect={userSelect}
           />
         )}
 
       {!loading &&
         showSuggestions &&
-        filterdata.length === 0 &&
-        inputVal.length > 1 && (
+        filterData.length === 0 &&
+        inputVal.length > 0 && (
           <div className={styles.noResults}>
             No users found
           </div>
